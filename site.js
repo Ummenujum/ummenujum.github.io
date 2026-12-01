@@ -63,3 +63,49 @@ if (categories.length > 1) {
   }
   filters.hidden = false;
 }
+
+// Reveal the name and move the nib with the same timing.
+const signature = document.querySelector('.masthead .brand');
+const signatureName = signature.querySelector('.signature-name');
+const signaturePen = signature.querySelector('.signature-pen');
+const signatureMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+let signatureAnimations = [];
+let signatureReady = false;
+
+function playSignature() {
+  if (!signatureReady || !signatureMotion.matches) return;
+
+  signatureAnimations.forEach((animation) => animation.cancel());
+  const timing = { duration: 1800, easing: 'ease-in-out' };
+
+  signatureAnimations = [
+    signatureName.animate([
+      { clipPath: 'inset(-25% 100% -35% -15%)' },
+      { clipPath: 'inset(-25% -10% -35% -15%)' }
+    ], timing),
+    signaturePen.animate([{ left: '0%' }, { left: '110%' }], timing),
+    signaturePen.animate([
+      { opacity: 0 },
+      { opacity: 1, offset: 0.06 },
+      { opacity: 1, offset: 0.82 },
+      { opacity: 0 }
+    ], { duration: timing.duration })
+  ];
+}
+
+signature.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'mouse') playSignature();
+});
+
+signatureMotion.addEventListener('change', () => {
+  if (!signatureMotion.matches) {
+    signatureAnimations.forEach((animation) => animation.cancel());
+  }
+});
+
+Promise.all([signaturePen.decode(), document.fonts.ready]).then(() => {
+  signatureReady = true;
+  playSignature();
+}).catch(() => {
+  // The name stays visible if the decorative image fails to load.
+});

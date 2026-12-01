@@ -92,6 +92,7 @@ footer { border-top: 1px solid var(--line); }
 }
 
 .masthead .brand {
+  position: relative;
   font-family: "Allura", cursive;
   font-size: 2rem;
   font-weight: 400;
@@ -99,23 +100,24 @@ footer { border-top: 1px solid var(--line); }
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .masthead .brand {
-    animation: signature-reveal 1.2s ease-out both;
-  }
-
-  @keyframes signature-reveal {
-    from { clip-path: inset(-20% 100% -25% -10%); }
-    to   { clip-path: inset(-20% -10% -25% -10%); }
-  }
-}
-
-.masthead .brand span {
+.signature-name {
   display: inline-block;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .masthead .brand:hover span {
-    animation: signature-reveal 1.2s ease-out;
+.signature-pen {
+  position: absolute;
+  z-index: 1;
+  top: 72%;
+  left: 0;
+  width: auto;
+  height: 2rem;
+  transform: translate(-2%, -99%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signature-pen {
+    display: none;
   }
 }
