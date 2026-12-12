@@ -1,18 +1,12 @@
 :root {
   /* PALETTE: Change these values to update the site colors. */
-  --space-indigo: #272640ff;
-  --dark-teal: #065a60ff;
-  --stormy-teal: #006466ff;
-  --midnight-violet: #312244ff;
-  --paper: color-mix(in srgb, var(--space-indigo) 3%, white);
-  --sage: color-mix(in srgb, var(--stormy-teal) 10%, white);
-  --forest: var(--dark-teal);
-  --ink: var(--space-indigo);
-  --muted: var(--space-indigo);
-  --line: color-mix(in srgb, var(--stormy-teal) 24%, white);
-  --white: color-mix(in srgb, var(--space-indigo) 1%, white);
-  --hover: color-mix(in srgb, var(--stormy-teal) 17%, white);
-  --pressed: color-mix(in srgb, var(--stormy-teal) 25%, white);
+  --paper: #fcfaf3;
+  --sage: #e6ebdd;
+  --forest: #204638;
+  --ink: #242e27;
+  --muted: #505e51;
+  --line: #c8d0c2;
+  --white: #fffdf8;
   font-family: system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -23,15 +17,15 @@ body, figure, dl, dd { margin: 0; }
 [hidden] { display: none !important; }
 a { color: var(--forest); text-underline-offset: .25em; }
 a, button { touch-action: manipulation; }
-:focus-visible { outline: 3px solid var(--midnight-violet); outline-offset: 4px; }
+:focus-visible { outline: 3px solid #86542c; outline-offset: 4px; }
 .wrap { width: min(100% - 2.5rem, 69rem); margin-inline: auto; }
 .masthead { border-bottom: 1px solid var(--line); }
 .header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; padding-block: 1rem; gap: 1rem; }
-.brand { color: var(--space-indigo); font: 700 1.35rem Georgia, serif; text-decoration: none; }
+.brand { font: 700 1.35rem Georgia, serif; text-decoration: none; }
 nav, .actions, .filters { display: flex; flex-wrap: wrap; gap: .75rem; }
 nav a { padding: .45rem; }
 .hero { background: var(--sage); padding-block: clamp(4rem, 10vw, 8rem); }
-h1, h2, h3, h4, dt { color: var(--space-indigo); line-height: 1.12; }
+h1, h2, h3, h4, dt { color: var(--forest); line-height: 1.12; }
 h1, h2, h3, h4 { font-family: Georgia, serif; margin: 0; }
 h1 { font-size: clamp(3rem, 10vw, 7.25rem); letter-spacing: -.055em; }
 h2 { font-size: clamp(2.35rem, 5vw, 3.65rem); letter-spacing: -.035em; }
@@ -54,17 +48,7 @@ h4 { font-size: 1.25rem; }
 .eyebrow { font-size: .78rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 .75rem; }
 button, .button { background: var(--white); color: var(--forest); border: 1px solid var(--forest); border-radius: 2rem; padding: .55rem 1rem; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; transition: background-color .15s, color .15s; }
 .button.primary, button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
-button[aria-pressed="true"] { background-color: var(--stormy-teal); }
-@media (hover: hover) {
-  a:hover, button:hover, .button:hover, .button.primary:hover {
-    background-color: var(--hover);
-    color: var(--space-indigo);
-  }
-}
-a:active, button:active, .button:active, .button.primary:active {
-  background-color: var(--pressed);
-  color: var(--space-indigo);
-}
+button:hover:not([aria-pressed="true"]), .button:not(.primary):hover { background: var(--sage); }
 .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .lede { color: var(--muted); max-width: 43rem; margin-bottom: 1.5rem; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -76,8 +60,8 @@ a:active, button:active, .button:active, .button.primary:active {
 dt { font-weight: 750; margin-bottom: .5rem; }
 .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: .9rem 2rem; }
 figure img, .photo-placeholder { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .8rem; margin-bottom: .5rem; }
-.photo-placeholder { background: linear-gradient(145deg, var(--sage), var(--line)); }
-.photo-placeholder.coast { background: linear-gradient(145deg, var(--paper), color-mix(in srgb, var(--midnight-violet) 18%, white)); }
+.photo-placeholder { background: linear-gradient(145deg, #cad9bd, #829985); }
+.photo-placeholder.coast { background: linear-gradient(145deg, #ded2bc, #a3b5ad); }
 footer { border-top: 1px solid var(--line); }
 .skip { position: absolute; left: 1rem; top: 1rem; transform: translateY(-200%); background: var(--white); padding: .5rem; }
 .skip:focus { transform: none; }
