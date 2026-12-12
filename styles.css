@@ -7,6 +7,8 @@
   --light-bronze: #eaac8bff;
   --paper: color-mix(in srgb, var(--light-bronze) 20%, white);
   --sage: color-mix(in srgb, var(--light-bronze) 42%, white);
+  --hover: color-mix(in srgb, var(--light-bronze) 50%, white);
+  --selected-hover: color-mix(in srgb, var(--light-coral) 28%, white);
   --forest: var(--dusk-blue);
   --ink: var(--dusk-blue);
   --muted: var(--dusty-lavender);
@@ -54,8 +56,17 @@ h4 { font-size: 1.25rem; }
 button, .button { background: var(--white); color: var(--forest); border: 1px solid var(--forest); border-radius: 2rem; padding: .55rem 1rem; font: inherit; font-weight: 650; cursor: pointer; text-decoration: none; transition: background-color .15s, color .15s; }
 .button.primary, button[aria-pressed="true"] { background: var(--forest); color: var(--white); }
 button[aria-pressed="true"] { border-color: var(--light-coral); }
-.button.primary:hover { background: var(--dusty-lavender); border-color: var(--dusty-lavender); }
-button:hover:not([aria-pressed="true"]), .button:not(.primary):hover { background: var(--sage); border-color: var(--light-coral); }
+@media (hover: hover) {
+  a:hover, button:hover, .button:hover, .button.primary:hover {
+    background-color: var(--hover);
+    color: var(--dusk-blue);
+  }
+
+  button[aria-pressed="true"]:hover {
+    background-color: var(--selected-hover);
+    color: var(--dusk-blue);
+  }
+}
 .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .lede { color: var(--muted); max-width: 43rem; margin-bottom: 1.5rem; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -83,50 +94,5 @@ footer { border-top: 1px solid var(--line); }
 }
 
 /* Let the Home and About introductions fill the theme's content area. */
-.hero .intro,
-#about .lede {
-  max-width: none;
-}
-
-.intro-highlight {
-  font-weight: 500;
-}
-
-.hero h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
-
-.masthead .brand {
-  position: relative;
-  font-family: "Allura", cursive;
-  font-size: 2rem;
-  font-weight: 400;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.signature-name {
-  display: inline-block;
-}
-
-.signature-pen {
-  position: absolute;
-  z-index: 1;
-  top: 72%;
-  left: 0;
-  width: auto;
-  height: 2rem;
-  transform: translate(-2%, -99%);
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .signature-pen {
-    display: none;
-  }
-}
   }
 }
